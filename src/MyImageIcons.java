@@ -41,3 +41,31 @@ public class MyImageIcons extends JFrame{
         //creating search bar
         searchBar = new JTextField("Search...");
         searchBar.setToolTipText("Search items...");
+        searchBar.getDocument().addDocumentListener(new DocumentListener() {
+            public void insertUpdate(DocumentEvent e) {
+                filterCards();
+            }
+            public void removeUpdate(DocumentEvent e) {
+                filterCards();
+            }
+            public void changedUpdate(DocumentEvent e) {
+                filterCards();
+            }
+
+            private void filterCards() {
+                String text = searchBar.getText().toLowerCase();
+                cardLayout01.setVisible("280 sl".contains(text));
+                cardLayout02.setVisible("190 sl".contains(text));
+                cardLayout03.setVisible("300 sl".contains(text));
+                cardLayout04.setVisible("350 sl".contains(text));
+                cardLayout05.setVisible("1998 500 sl".contains(text));
+                cardLayout06.setVisible("500 sl".contains(text));
+                cardLayout07.setVisible("sl-r231".contains(text));
+                cardLayout08.setVisible("amg sl 63".contains(text));
+                panel.revalidate();
+                panel.repaint();
+            }
+        });
+
+        return searchBar;
+    }
