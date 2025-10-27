@@ -111,3 +111,46 @@ public class MyImageIcons extends JFrame{
         southPanel.add(button);
         return southPanel;
     }
+
+    public JPanel createCardLayoutOne() {
+        //creating card layout one
+        cardLayout01 = createCardPanel();
+
+        //adding components to card layout one
+        labeltitle = new JLabel("280 SL",JLabel.CENTER);
+        labeltitle.setFont(new Font("Arial", Font.BOLD, 14));
+
+        //description
+        description = createDescription("The Mercedes-Benz 280 SL (W113) is a two-door luxury roadster produced from 1967 to 1971. Known as the Pagoda due to its concave roofline, it blended performance with refined design ");
+
+        //image icon
+        icon = new ImageIcon("src/main/images/SL 280.jpeg");
+        Image scaledImage = icon.getImage().getScaledInstance(180, 120, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaledImage);
+        imagePath = new JLabel(icon);
+
+        button = new JButton("View More");
+        button.addActionListener(e -> {
+            JOptionPane.showMessageDialog(cardLayout01, "The Mercedes-Benz 280 SL (W113) is a two-door luxury roadster produced from 1967 to 1971." +
+                    "\n Known as the Pagoda due to its concave roofline, it blended performance with refined design\n" +
+                    " ", "280 SL", JOptionPane.INFORMATION_MESSAGE);
+        });
+        //south panel
+        JPanel southPanel = createSouthPanel(imagePath, button);
+
+        cardLayout01.add(labeltitle, BorderLayout.NORTH);
+        cardLayout01.add(description, BorderLayout.CENTER);
+        cardLayout01.add(southPanel, BorderLayout.SOUTH);
+
+        //mouse listener for hover effect
+        cardLayout01.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                cardLayout01.setBackground(Color.CYAN);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                cardLayout01.setBackground(Color.LIGHT_GRAY);
+            }
+        });
+
+        return cardLayout01;
+    }
