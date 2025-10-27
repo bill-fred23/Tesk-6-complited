@@ -154,3 +154,44 @@ public class MyImageIcons extends JFrame{
 
         return cardLayout01;
     }
+
+    public JPanel createCardLayoutTwo() {
+        //creating card layout two
+        cardLayout02 = createCardPanel();
+
+        //adding components to card layout two
+        labeltitle = new JLabel("190 SL",JLabel.CENTER);
+        labeltitle.setFont(new Font("Arial", Font.BOLD, 14));
+
+        description = createDescription("Nicknamed The Boulevardier, this elegant roadster was designed for stylish cruising rather than racing. ");
+
+        icon = new ImageIcon("src/main/images/SL190.jpeg");
+        Image scaledImage = icon.getImage().getScaledInstance(180, 120, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaledImage);
+        imagePath = new JLabel(icon);
+
+        button = new JButton("View More");
+        button.addActionListener(e -> {
+            JOptionPane.showMessageDialog(cardLayout02, "A stylish two-door roadster with a 1.9L inline-4 engine, known for its elegant design and relaxed driving." +
+                    "\n price: $80,000–$150,000\n" +
+                    " ", "190 SL", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        JPanel southPanel = createSouthPanel(imagePath, button);
+
+        cardLayout02.add(labeltitle, BorderLayout.NORTH);
+        cardLayout02.add(description, BorderLayout.CENTER);
+        cardLayout02.add(southPanel, BorderLayout.SOUTH);
+
+        cardLayout02.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                cardLayout02.setBackground(Color.CYAN);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                cardLayout02.setBackground(Color.LIGHT_GRAY);
+            }
+        });
+
+        return cardLayout02;
+    }
+
