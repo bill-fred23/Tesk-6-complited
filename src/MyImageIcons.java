@@ -86,3 +86,11 @@ public class MyImageIcons extends JFrame{
 
         return panel;
     }
+
+    public JPanel createCardPanel() {
+        JPanel panel = new JPanel(new BorderLayout());
+        panel.setBackground(Color.LIGHT_GRAY);
+        panel.setPreferredSize(new Dimension(200, 300));
+        panel.setBorder(new EmptyBorder(20, 20, 20, 20));
+        return panel;
+    }
