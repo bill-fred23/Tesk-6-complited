@@ -69,3 +69,8 @@ public class MyImageIcons extends JFrame{
 
         return searchBar;
     }
+    public JPanel createPanel(){
+        //creating panel
+        panel = new JPanel();
+        panel.setLayout(new GridLayout(0,4,10,10));
+        panel.setBorder(new EmptyBorder(20, 20, 20, 20));
