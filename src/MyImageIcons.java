@@ -103,3 +103,11 @@ public class MyImageIcons extends JFrame{
         desc.setOpaque(false);
         return desc;
     }
+    public JPanel createSouthPanel(JLabel image, JButton button) {
+        JPanel southPanel = new JPanel();
+        southPanel.setLayout(new BoxLayout(southPanel, BoxLayout.Y_AXIS));
+        southPanel.setBackground(Color.LIGHT_GRAY);
+        southPanel.add(image);
+        southPanel.add(button);
+        return southPanel;
+    }
