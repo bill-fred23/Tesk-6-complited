@@ -317,3 +317,44 @@ public class MyImageIcons extends JFrame{
 
         return cardLayout05;
     }
+
+    public JPanel createCardLayoutSix() {
+        //creating card layout six
+        cardLayout06 = createCardPanel();
+
+        //adding components to card layout six
+        labeltitle = new JLabel("500 SL",JLabel.CENTER);
+        labeltitle.setBounds(50, 10, 300, 30);
+
+        description = createDescription("Introduced a retractable hardtop and modernized styling. Dubbed The New Millennium SL.");
+
+        icon = new ImageIcon("src/main/images/SL 500.jpeg");
+        Image scaledImage = icon.getImage().getScaledInstance(180, 120, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaledImage);
+        imagePath = new JLabel(icon);
+
+
+        button = new JButton("View More");
+        button.addActionListener(e -> {
+            JOptionPane.showMessageDialog(cardLayout06, "Sleek hardtop convertible with electronic braking and V6 to V12 engines." +
+                    "\n Price: $13,000–$47,000\n" +
+                    " ", "500 SL", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        JPanel southPanel = createSouthPanel(imagePath, button);
+
+        cardLayout06.add(labeltitle, BorderLayout.NORTH);
+        cardLayout06.add(description, BorderLayout.CENTER);
+        cardLayout06.add(southPanel, BorderLayout.SOUTH);
+
+        cardLayout06.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                cardLayout06.setBackground(Color.CYAN);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                cardLayout06.setBackground(Color.LIGHT_GRAY);
+            }
+        });
+
+        return cardLayout06;
+    }
