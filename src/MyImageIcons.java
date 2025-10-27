@@ -14,3 +14,16 @@ public class MyImageIcons extends JFrame{
     JPanel cardLayout01, cardLayout02, cardLayout03, cardLayout04, cardLayout05, cardLayout06, cardLayout07, cardLayout08;
     JLabel labeltitle,imagePath;
     ImageIcon icon;
+
+    public MyImageIcons(){
+        this.createFrame();
+    }
+
+    //method to create frame
+    public JFrame createFrame() {
+        //setting look and feel
+        JFrame.setDefaultLookAndFeelDecorated(true);
+        frame = new JFrame("Image Icons");
+        frame.setLayout(new BorderLayout());
+        frame.setSize(900, 600);
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
