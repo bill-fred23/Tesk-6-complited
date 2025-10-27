@@ -194,4 +194,42 @@ public class MyImageIcons extends JFrame{
 
         return cardLayout02;
     }
+    public JPanel createCardLayoutThree() {
+        //creating card layout three
+        cardLayout03 = createCardPanel();
 
+        //adding components to card layout three
+        labeltitle = new JLabel(" 300 SL",JLabel.CENTER);
+        labeltitle.setFont(new Font("Arial", Font.BOLD, 14));
+
+        description = createDescription("The original SL and a motorsport legend, famous for its upward-opening doors and fuel injection.");
+
+        icon = new ImageIcon("src/main/images/SL 300.jpeg");
+        Image scaledImage = icon.getImage().getScaledInstance(180, 120, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaledImage);
+        imagePath = new JLabel(icon);
+
+        button = new JButton("View More");
+        button.addActionListener(e -> {
+            JOptionPane.showMessageDialog(cardLayout03, "Legendary coupe with gullwing doors and fuel-injected 3.0L inline-6. A motorsport icon." +
+                    "\n Price: $1.6M–$2M+\n" +
+                    " ", "300 SL", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        JPanel southPanel = createSouthPanel(imagePath, button);
+
+        cardLayout03.add(labeltitle, BorderLayout.NORTH);
+        cardLayout03.add(description, BorderLayout.CENTER);
+        cardLayout03.add(southPanel, BorderLayout.SOUTH);
+
+        cardLayout03.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                cardLayout03.setBackground(Color.CYAN);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                cardLayout03.setBackground(Color.LIGHT_GRAY);
+            }
+        });
+
+        return cardLayout03;
+    }
