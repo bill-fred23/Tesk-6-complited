@@ -233,3 +233,42 @@ public class MyImageIcons extends JFrame{
 
         return cardLayout03;
     }
+    public JPanel createCardLayoutFour() {
+        //creating card layout four
+        cardLayout04 = createCardPanel();
+
+        //adding components to card layout four
+        labeltitle = new JLabel("350 SL",JLabel.CENTER);
+        labeltitle.setBounds(50, 10, 300, 30);
+
+        description = createDescription("A long-running model with V8 power and classic styling, often seen in 1980s pop culture.");
+
+        icon = new ImageIcon("src/main/images/Sl 350.jpeg");
+        Image scaledImage = icon.getImage().getScaledInstance(180, 120, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaledImage);
+        imagePath = new JLabel(icon);
+
+        button = new JButton("View More");
+        button.addActionListener(e -> {
+            JOptionPane.showMessageDialog(cardLayout04, "Top-tier R107 model with a 5.6L V8, automatic transmission, and luxury features." +
+                    "\n Price: $30,000–$60,000\n" +
+                    " ", "350 SL", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        JPanel southPanel = createSouthPanel(imagePath, button);
+
+        cardLayout04.add(labeltitle, BorderLayout.NORTH);
+        cardLayout04.add(description, BorderLayout.CENTER);
+        cardLayout04.add(southPanel, BorderLayout.SOUTH);
+
+        cardLayout04.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                cardLayout04.setBackground(Color.CYAN);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                cardLayout04.setBackground(Color.LIGHT_GRAY);
+            }
+        });
+
+        return cardLayout04;
+    }
