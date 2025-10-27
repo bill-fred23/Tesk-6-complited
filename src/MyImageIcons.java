@@ -94,3 +94,12 @@ public class MyImageIcons extends JFrame{
         panel.setBorder(new EmptyBorder(20, 20, 20, 20));
         return panel;
     }
+    public JTextArea createDescription(String text) {
+        JTextArea desc = new JTextArea();
+        desc.setText(text);
+        desc.setLineWrap(true);
+        desc.setWrapStyleWord(true);
+        desc.setEditable(false);
+        desc.setOpaque(false);
+        return desc;
+    }
