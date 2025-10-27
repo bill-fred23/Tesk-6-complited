@@ -27,3 +27,12 @@ public class MyImageIcons extends JFrame{
         frame.setLayout(new BorderLayout());
         frame.setSize(900, 600);
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
+        JScrollPane scrollPane = new JScrollPane(this.createPanel());
+        frame.add(this.createSearchBar(), BorderLayout.NORTH);
+        frame.add(scrollPane, BorderLayout.CENTER);
+        frame.setVisible(true);
+
+        return frame;
+
+    }
