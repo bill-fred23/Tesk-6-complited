@@ -36,3 +36,8 @@ public class MyImageIcons extends JFrame{
         return frame;
 
     }
+
+    public JTextField createSearchBar(){
+        //creating search bar
+        searchBar = new JTextField("Search...");
+        searchBar.setToolTipText("Search items...");
