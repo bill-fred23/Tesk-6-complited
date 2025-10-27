@@ -74,3 +74,15 @@ public class MyImageIcons extends JFrame{
         panel = new JPanel();
         panel.setLayout(new GridLayout(0,4,10,10));
         panel.setBorder(new EmptyBorder(20, 20, 20, 20));
+
+        panel.add(createCardLayoutOne());
+        panel.add(createCardLayoutTwo());
+        panel.add(createCardLayoutThree());
+        panel.add(createCardLayoutFour());
+        panel.add(createCardLayoutFive());
+        panel.add(createCardLayoutSix());
+        panel.add(createCardLayoutSeven());
+        panel.add(createCardLayoutEight());
+
+        return panel;
+    }
