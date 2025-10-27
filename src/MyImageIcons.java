@@ -358,3 +358,43 @@ public class MyImageIcons extends JFrame{
 
         return cardLayout06;
     }
+
+    public JPanel createCardLayoutSeven() {
+        //creating card layout seven
+        cardLayout07 = createCardPanel();
+
+        labeltitle = new JLabel("SL-R231",JLabel.CENTER);
+        labeltitle.setBounds(50, 10, 300, 30);
+
+        description = createDescription("Focused on lightweight aluminum construction and sharper performance. Received a facelift in 2016.");
+
+        icon = new ImageIcon("src/main/images/SL R231.jpeg");
+        Image scaledImage = icon.getImage().getScaledInstance(180, 120, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaledImage);
+        imagePath = new JLabel(icon);
+
+
+        button = new JButton("View More");
+        button.addActionListener(e -> {
+            JOptionPane.showMessageDialog(cardLayout07, "Sleek hardtop convertible with electronic braking and V6 to V12 engines." +
+                    "\n Price: $24,000–$240,000 \n" +
+                    " ", "SL R231", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        JPanel southPanel = createSouthPanel(imagePath, button);
+
+        cardLayout07.add(labeltitle, BorderLayout.NORTH);
+        cardLayout07.add(description, BorderLayout.CENTER);
+        cardLayout07.add(southPanel, BorderLayout.SOUTH);
+
+        cardLayout07.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                cardLayout07.setBackground(Color.CYAN);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                cardLayout07.setBackground(Color.LIGHT_GRAY);
+            }
+        });
+
+        return cardLayout07;
+    }
