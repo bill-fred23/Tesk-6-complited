@@ -272,3 +272,48 @@ public class MyImageIcons extends JFrame{
 
         return cardLayout04;
     }
+
+    public JPanel createCardLayoutFive() {
+        //creating card layout five
+        cardLayout05 = createCardPanel();
+
+        //adding components to card layout five
+        labeltitle = new JLabel("1998 500 SL",JLabel.CENTER);
+        labeltitle.setBounds(50, 10, 300, 30);
+
+        //description
+        description = createDescription(" Featured advanced tech like electronically controlled suspension and pop-up roll bars. Called The Great Rebirth.");
+
+        //image icon
+        icon = new ImageIcon("src/main/images/1998-sl500.jpeg");
+        Image scaledImage = icon.getImage().getScaledInstance(180, 120, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaledImage);
+        imagePath = new JLabel(icon);
+
+        //button
+        button = new JButton("View More");
+        button.addActionListener(e -> {
+            JOptionPane.showMessageDialog(cardLayout05, "Advanced roadster with electro-hydraulic roof, V6/V8/V12 options, and modern safety tech." +
+                    "\n Price: $15,000–$40,000\n" +
+                    " ", "1998-500 SL", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        JPanel southPanel = createSouthPanel(imagePath, button);
+
+        //adding components to card layout five
+        cardLayout05.add(labeltitle, BorderLayout.NORTH);
+        cardLayout05.add(description, BorderLayout.CENTER);
+        cardLayout05.add(southPanel, BorderLayout.SOUTH);
+
+        //mouse listener for hover effect
+        cardLayout05.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                cardLayout05.setBackground(Color.CYAN);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                cardLayout05.setBackground(Color.LIGHT_GRAY);
+            }
+        });
+
+        return cardLayout05;
+    }
