@@ -398,3 +398,43 @@ public class MyImageIcons extends JFrame{
 
         return cardLayout07;
     }
+
+    public JPanel createCardLayoutEight() {
+        cardLayout08 = createCardPanel();
+
+        labeltitle = new JLabel("AMG SL 63",JLabel.CENTER);
+        labeltitle.setBounds(50, 10, 300, 30);
+
+        description = createDescription("High-performance variant with handcrafted AMG engines, sport-tuned suspension, and aggressive styling.");
+
+        icon = new ImageIcon("src/main/images/sl63.jpeg");
+        Image scaledImage = icon.getImage().getScaledInstance(180, 120, Image.SCALE_SMOOTH);
+        icon = new ImageIcon(scaledImage);
+        imagePath = new JLabel(icon);
+//        imagePath.setBounds(50, 100, 300, 200);
+
+        button = new JButton("View More");
+        button.addActionListener(e -> {
+            JOptionPane.showMessageDialog(cardLayout08, "Sleek hardtop convertible with electronic braking and V6 to V12 engines." +
+                    "\n Price: $100,000–$200,000+\n" +
+                    " ", "SL 63", JOptionPane.INFORMATION_MESSAGE);
+        });
+
+        JPanel southPanel = createSouthPanel(imagePath, button);
+
+        cardLayout08.add(labeltitle, BorderLayout.NORTH);
+        cardLayout08.add(description, BorderLayout.CENTER);
+        cardLayout08.add(southPanel, BorderLayout.SOUTH);
+
+        cardLayout08.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                cardLayout08.setBackground(Color.CYAN);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                cardLayout08.setBackground(Color.LIGHT_GRAY);
+            }
+        });
+
+        return cardLayout08;
+    }
+}
